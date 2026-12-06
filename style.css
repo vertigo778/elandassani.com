@@ -48,6 +48,10 @@ a:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid var(--a
 /* work */
 .feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:clamp(72px,9vw,120px)}
 .feature:last-child{margin-bottom:0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:calc(-1*clamp(40px,5vw,72px)) 0 14px}
+.strip img{width:100%;height:auto;aspect-ratio:2.39/1;object-fit:cover;border-radius:3px;transition:transform .6s var(--ease)}
+.strip img:hover{transform:scale(1.02)}
+.strip-cap{font-size:13px;color:var(--mute);margin-bottom:clamp(72px,9vw,120px)}
 .feature.flip .frame{order:2}
 .frame{background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9);border-radius:4px;overflow:hidden}
 .frame video{display:block;width:100%;aspect-ratio:2.39/1;background:#000}
@@ -98,6 +102,7 @@ a.card:hover{border-color:rgba(238,234,227,.4);transform:translateY(-3px)}
 @media (max-width:860px){
   .feature,.two,.roll-cols,.grid{grid-template-columns:minmax(0,1fr)}
   .feature.flip .frame{order:0}
+  .strip{grid-template-columns:minmax(0,1fr)}
   h2{margin-bottom:32px}
   .intro{margin-top:-12px}
 }

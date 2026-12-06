@@ -13,4 +13,4 @@ Every push to `main` deploys.
 ## To do
 
 - Add `resume.pdf` (linked from the nav, hero and footer).
-- Host the MEDIAN trailer in `assets/video/` instead of Dropbox, and add a poster frame.
+- The MEDIAN source file stays out of the repo; `assets/video/median-trailer-web.mp4` is a 23 MiB web encode (Cloudflare Pages caps files at 25 MiB).

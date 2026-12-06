@@ -27,8 +27,7 @@
 </header>
 
 <section class="hero" id="top">
-  <video class="hero-v" id="heroV" autoplay muted playsinline preload="auto"
-    src="https://www.dropbox.com/scl/fi/dakwvev1pvkez0h6osj3v/MEDIAN-TRAILER_v002_no-real-actors-just-previz.mp4?rlkey=vwe4lgsm9d8mcuk30j7n3t9b6&amp;raw=1#t=8"></video>
+  <video class="hero-v" id="heroV" autoplay muted loop playsinline preload="auto" poster="assets/stills/median-124.jpg" src="assets/video/median-loop.mp4"></video>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <p class="role">Producer · VFX Supervisor · AI Production</p>
@@ -48,8 +47,7 @@
 
     <article class="feature reveal">
       <div class="frame">
-        <video controls preload="metadata" playsinline
-          src="https://www.dropbox.com/scl/fi/dakwvev1pvkez0h6osj3v/MEDIAN-TRAILER_v002_no-real-actors-just-previz.mp4?rlkey=vwe4lgsm9d8mcuk30j7n3t9b6&amp;raw=1#t=2"></video>
+        <video controls preload="none" playsinline poster="assets/stills/median-276.jpg" src="assets/video/median-trailer-web.mp4"></video>
       </div>
       <div class="meta">
         <p class="kicker">GenAI production · Producer</p>
@@ -63,6 +61,13 @@
         </dl>
       </div>
     </article>
+
+    <div class="strip reveal">
+      <img src="assets/stills/median-180.jpg" alt="Frame from MEDIAN: an explosion tears through a market in Istanbul" loading="lazy" width="992" height="432">
+      <img src="assets/stills/median-192.jpg" alt="Frame from MEDIAN: a lone figure above a riverside city lit by fires at night" loading="lazy" width="992" height="432">
+      <img src="assets/stills/median-156.jpg" alt="Frame from MEDIAN: an intelligence officer in close-up at sunset" loading="lazy" width="992" height="432">
+    </div>
+    <p class="strip-cap reveal">Frames from MEDIAN. Every image is generated.</p>
 
     <article class="feature flip reveal">
       <div class="frame wide">
@@ -179,10 +184,7 @@
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
   const v = document.getElementById('heroV');
-  const START = 8, END = 38;
-  v.addEventListener('timeupdate', () => { if (v.currentTime > END) v.currentTime = START; });
-  v.addEventListener('ended', () => { v.currentTime = START; v.play(); });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.removeAttribute('autoplay');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
